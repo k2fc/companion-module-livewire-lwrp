@@ -22,14 +22,14 @@ export function UpdateVariableDefinitions(self: ModuleInstance): void {
 		variableDefinitions[`src_${i}_nchn`] = { name: `Source ${i} Number of Channels` }
 	}
 
-	for (let i = 1; i < self.GpiCount; i++) {
+	for (let i = 1; i <= self.GpiCount; i++) {
 		variableDefinitions[`gpi_${i}_raw`] = { name: `GPI ${i} Raw` }
 		for (let pin = 1; pin <= 5; pin++) {
 			variableDefinitions[`gpi_${i}_pin_${pin}_state`] = { name: `GPI ${i} Pin ${pin} State` }
 		}
 	}
 
-	for (let i = 1; i < self.GpoCount; i++) {
+	for (let i = 1; i <= self.GpoCount; i++) {
 		variableDefinitions[`gpo_${i}_raw`] = { name: `GPO ${i} Raw` }
 		for (let pin = 1; pin <= 5; pin++) {
 			variableDefinitions[`gpo_${i}_pin_${pin}_state`] = { name: `GPO ${i} Pin ${pin} State` }
