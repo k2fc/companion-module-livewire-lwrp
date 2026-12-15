@@ -21,6 +21,18 @@ export type ActionsSchema = {
 			src: string
 		}
 	}
+	set_output_gain: {
+		options: {
+			dst: number
+			gain: number
+		}
+	}
+	set_input_gain: {
+		options: {
+			src: number
+			gain: number
+		}
+	}
 }
 
 export function UpdateActions(self: ModuleInstance): void {
@@ -94,6 +106,32 @@ export function UpdateActions(self: ModuleInstance): void {
 				const src = action.options.src
 
 				self.sendCommand(`DST ${dst} ADDR:"${src}"`)
+			},
+		},
+		set_output_gain: {
+			name: 'Set Output Gain',
+			options: [
+				{ type: 'number', label: 'Destination Number', id: 'dst', default: 1, min: 1, max: self.DestCount },
+				{ type: 'number', label: 'Gain in dB', id: 'gain', default: 0, min: -72, max: 24, step: 0.1 },
+			],
+			callback: async (action) => {
+				const dst = action.options.dst
+				const gain = action.options.gain
+
+				self.sendCommand(`DST ${dst} OUGN:${Math.trunc(gain * 10)}`)
+			},
+		},
+		set_input_gain: {
+			name: 'Set Input Gain',
+			options: [
+				{ type: 'number', label: 'Source Number', id: 'src', default: 1, min: 1, max: self.SrcCount },
+				{ type: 'number', label: 'Gain in dB', id: 'gain', default: 0, min: -72, max: 24, step: 0.1 },
+			],
+			callback: async (action) => {
+				const src = action.options.src
+				const gain = action.options.gain
+
+				self.sendCommand(`SRC ${src} INGN:${Math.trunc(gain * 10)}`)
 			},
 		},
 	})
